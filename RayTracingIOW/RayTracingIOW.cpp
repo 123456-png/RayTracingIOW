@@ -22,7 +22,7 @@ class Main
 {
 public:
     float aspect_ratio = 16 / 9.0;
-    int pic_width = 256;
+    int pic_width = 400;
     int pic_height = 1;
     Vector3 camera_center;
 

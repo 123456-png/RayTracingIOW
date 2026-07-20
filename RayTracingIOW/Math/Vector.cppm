@@ -19,7 +19,14 @@ public:
 		return std::sqrt(LengthSquared());
 	};
 
-
+	Vector3& Normalize()
+	{
+		const int Len = Length();
+		x /= Len;
+		y /= Len;
+		z /= Len;
+		return *this;
+	}
 
 	Vector3 operator-() const {
 		return Vector3(-x, -y, -z);
