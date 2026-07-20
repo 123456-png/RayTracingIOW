@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="RayTracingIOW/RayTracingIOW.vcxproj" Id="fadbde80-3bc3-4698-96d7-00f1369843b9" />
+</Solution>
