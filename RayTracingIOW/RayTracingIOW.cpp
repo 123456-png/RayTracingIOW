@@ -82,5 +82,5 @@ int main()
         //std::clog << "\rDone.                 \n";
     }
   
-
+    std::cout << "Picture created";
 }
