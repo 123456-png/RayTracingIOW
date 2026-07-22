@@ -149,9 +149,11 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Math\Color.cppm" />
-    <ClCompile Include="Math\Ray.cppm" />
-    <ClCompile Include="Math\Vector.cppm" />
+    <ClCompile Include="Modules\Core\Hittable.cppm" />
+    <ClCompile Include="Modules\Core\Hit_classes\Sphere.cppm" />
+    <ClCompile Include="Modules\Math\Color.cppm" />
+    <ClCompile Include="Modules\Math\Ray.cppm" />
+    <ClCompile Include="Modules\Math\Vector.cppm" />
     <ClCompile Include="RayTracingIOW.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -13,19 +13,31 @@
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
     </Filter>
+    <Filter Include="Modules\Math">
+      <UniqueIdentifier>{e94c94e9-8c7e-43c6-8d1f-b17029809fe6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Modules\Core">
+      <UniqueIdentifier>{f2826148-15da-48e8-8dfa-f9a2bbd07c94}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="RayTracingIOW.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Math\Color.cppm">
-      <Filter>Modules</Filter>
+    <ClCompile Include="Modules\Math\Ray.cppm">
+      <Filter>Modules\Math</Filter>
     </ClCompile>
-    <ClCompile Include="Math\Vector.cppm">
-      <Filter>Modules</Filter>
+    <ClCompile Include="Modules\Math\Vector.cppm">
+      <Filter>Modules\Math</Filter>
     </ClCompile>
-    <ClCompile Include="Math\Ray.cppm">
-      <Filter>Modules</Filter>
+    <ClCompile Include="Modules\Math\Color.cppm">
+      <Filter>Modules\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Modules\Core\Hittable.cppm">
+      <Filter>Modules\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Modules\Core\Hit_classes\Sphere.cppm">
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
