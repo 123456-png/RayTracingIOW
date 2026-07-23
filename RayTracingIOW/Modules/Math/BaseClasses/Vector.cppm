@@ -1,6 +1,7 @@
 
 
 export module Vector;
+import Math;
 import std;
 export class Vector3
 {
@@ -19,9 +20,18 @@ public:
 		return std::sqrt(LengthSquared());
 	};
 
+	static Vector3 Random()
+	{
+		return Vector3(randomDoubleNormalize(), randomDoubleNormalize(), randomDoubleNormalize());
+	}
+	static Vector3 Random(double min, double max)
+	{
+		return Vector3(randomDouble(min, max), randomDouble(min, max), randomDouble(min, max));
+	}
+
 	Vector3& Normalize()
 	{
-		const int Len = Length();
+		auto Len = Length();
 		x /= Len;
 		y /= Len;
 		z /= Len;

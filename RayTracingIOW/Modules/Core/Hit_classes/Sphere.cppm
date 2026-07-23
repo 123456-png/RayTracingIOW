@@ -6,6 +6,7 @@ export module Hittable.Sphere;
 
 export class Sphere : public hittable
 {
+public:
 	Sphere(const Vector3& center, double radius) : center{center}, radius{std::fmax(0,radius)} {};
 
 
@@ -16,7 +17,7 @@ export class Sphere : public hittable
 	//	(-td + (C-Q)) * (-td + (C-Q)) = r^2
 	// dt^2 * d -2td *(C-Q) + (C-Q)*(C-Q) = r^2; 
 	// a = d*d;  b= -2d(C-Q);  c = (C-Q)(C-Q)-r^2;
-	bool hit(const ray& r, double ray_tmin, double ray_tmax, hit_record& rec) const override
+	bool hit(const ray& r, interval ray_t, hitRecord& rec) const override
 	{
 
 		Vector3 OriginToCenter = center - r.origin();
@@ -27,7 +28,7 @@ export class Sphere : public hittable
 
 		if (D < 0)
 		{
-			return -1.0;
+			return false;
 		}
 		
 		auto sqrtD = std::sqrt(D);
@@ -36,15 +37,16 @@ export class Sphere : public hittable
 		//Ближайщая точка в приемлимом диапазоне.
 
 		auto root = (b - sqrtD) / a; //без 2a так как сократили.
-		if( ray_tmin >= root || root >= ray_tmax) //точка вне
-		{
+		if (!ray_t.Surrounds(root)) {
 			root = (b + sqrtD) / a;
-			if (ray_tmin >= root || root >= ray_tmax) return false;
+			if (!ray_t.Surrounds(root))
+				return false;
 		}
 
 		rec.t = root;
 		rec.p = r.at(rec.t);
-		rec.normal = (rec.p - center) / radius; 
+		Vector3 outwardNormal = (rec.p - center) / radius;
+		rec.SetFaceNormal(r, outwardNormal);
 		return true;
 	}
 
