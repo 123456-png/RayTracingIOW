@@ -1,13 +1,14 @@
-import Hittable;
+export module Sphere;
 import Vector;
+import Core;
 import std;
 
-export module Hittable.Sphere;
+
 
 export class Sphere : public hittable
 {
 public:
-	Sphere(const Vector3& center, double radius) : center{center}, radius{std::fmax(0,radius)} {};
+	Sphere(const Vector3& center, double radius, std::shared_ptr<material> mat) : center{center}, radius{std::fmax(0,radius)}, mat(mat) {};
 
 
 	// C центр сферы, P точка (проивзольная) = x,y,z; 
@@ -47,6 +48,7 @@ public:
 		rec.p = r.at(rec.t);
 		Vector3 outwardNormal = (rec.p - center) / radius;
 		rec.SetFaceNormal(r, outwardNormal);
+		rec.mat = mat;
 		return true;
 	}
 
@@ -63,4 +65,5 @@ public:
 private :
 	Vector3 center;
 	double radius;
+	std::shared_ptr<material> mat;
 };

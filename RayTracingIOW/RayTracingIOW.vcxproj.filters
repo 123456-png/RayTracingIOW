@@ -45,5 +45,11 @@
     <ClCompile Include="Modules\Core\Camera.cppm">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Modules\Core\Materials\Material.cppm">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Modules\Core\Core.cppm">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

@@ -1,8 +1,12 @@
+
+export module Core:Hittable;
 import Vector;
 import Ray;
 import std;
 import Math;
-export module Hittable;
+
+//forward decl;
+export class material;
 
 export class hitRecord
 {
@@ -10,7 +14,7 @@ public:
 	Vector3 p;
 	Vector3 normal;
 	double t;
-
+	std::shared_ptr<material> mat;
 	bool frontFace; 
 
 	void SetFaceNormal(const ray& r, const Vector3& outwardNormal)

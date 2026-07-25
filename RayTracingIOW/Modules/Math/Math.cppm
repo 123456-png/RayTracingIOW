@@ -1,6 +1,6 @@
-
-import std;
 export module Math;
+import std;
+
 export
 {
 	const double inf = std::numeric_limits<double>::infinity();

@@ -29,6 +29,12 @@ public:
 		return Vector3(randomDouble(min, max), randomDouble(min, max), randomDouble(min, max));
 	}
 
+	bool nearZero() const
+	{
+		auto s = 1e-8;
+		return (std::fabs(x) < s) && (std::fabs(y) < s) && (std::fabs(z) < s);
+	}
+	
 	Vector3& Normalize()
 	{
 		auto Len = Length();
@@ -116,5 +122,29 @@ export
 
 	inline Vector3 normalized(const Vector3& v) {
 		return v / v.Length();
+	}
+
+	inline Vector3 randomUnitVector()
+	{
+		while(true)
+		{
+			auto p = Vector3::Random(-1, 1);
+			auto lensq = p.LengthSquared();
+			if (1e-160 < lensq && lensq <= 1)
+				return p /std::sqrt(lensq);
+		}
+	}
+
+	inline Vector3 randomOnHemisphere(const Vector3& normal)
+	{
+		Vector3 onUnitSphere = randomUnitVector();
+		if (dot(onUnitSphere, normal) > 0.0)
+			return onUnitSphere;
+		else
+			return -onUnitSphere;
+	}
+	inline Vector3 reflect(const Vector3& v, const Vector3& n)
+	{
+		return v - 2 * dot(v, n) * n;
 	}
 }

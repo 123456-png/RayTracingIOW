@@ -1,6 +1,7 @@
+export module Ray;
 import Vector;
 import std;
-export module Ray;
+
 
 export class ray
 {

@@ -1,18 +1,19 @@
+export module Camera;
 import Color;
 import Vector;
-import Hittable;
+import Core;
 import Ray;
 import Math;
 import std;
-export module Camera;
+
 
 export class Camera
 {
 public:
-	float aspect_ratio = 16 / 9.0;
+	double aspect_ratio = 16 / 9.0;
 	int pic_width = 400;
 	int samplesPerPixel = 1;
-
+	int maxDepth = 10;
 
 	void Render(const hittable& world, std::ofstream& picture)
 	{
@@ -33,7 +34,7 @@ public:
 				for(int sample=0; sample < samplesPerPixel; sample++)
 				{
 					ray r = getRay(i, j);
-					pixel_color += ray_color(r, world);
+					pixel_color += ray_color(r, maxDepth, world);
 				}
 
 				write_color_PPM(picture, pixelSamplesScale * pixel_color);
@@ -80,12 +81,17 @@ private:
 	}
 
 
-	Color ray_color(const ray& r, const hittable& world)
+	Color ray_color(const ray& r, int depth,const hittable& world)
 	{
+		if (depth < 0) return Color(0, 0, 0);
 		hitRecord rec;
-		if (world.hit(r, interval(0, inf), rec))
+		if (world.hit(r, interval(0.001, inf), rec))
 		{
-			return 0.5 * (rec.normal + Color(1, 1, 1));
+			ray scattered; 
+			Color attenuation;
+			if (rec.mat->scatter(r, rec, attenuation, scattered))
+				return attenuation * ray_color(scattered, depth - 1, world);
+			return Color(0, 0, 0);
 		}
 
 		Vector3 unit_direction = normalized(r.direction());

@@ -150,8 +150,10 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Modules\Core\Camera.cppm" />
+    <ClCompile Include="Modules\Core\Core.cppm" />
     <ClCompile Include="Modules\Core\Hittable.cppm" />
     <ClCompile Include="Modules\Core\Hit_classes\Sphere.cppm" />
+    <ClCompile Include="Modules\Core\Materials\Material.cppm" />
     <ClCompile Include="Modules\Math\BaseClasses\Color.cppm" />
     <ClCompile Include="Modules\Math\BaseClasses\Ray.cppm" />
     <ClCompile Include="Modules\Math\BaseClasses\Vector.cppm" />
